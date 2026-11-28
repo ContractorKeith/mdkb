@@ -16,4 +16,4 @@ Agents name notes by ID, and the KB folder can change under mdkb while it runs: 
 - `Init` leaves an existing KB untouched.
 
 ## Consequences
-Every new file operation in `internal/kb` must use the pinned root. Today a source grep in `confined_test.go` enforces this; #26 replaces it.
+Every new file operation in `internal/kb` must use the pinned root. `TestPackageReadsOnlyThroughPinnedRoot` parses the package and fails on any direct `os.ReadFile`, `os.Open` or `os.OpenFile` (#26).
