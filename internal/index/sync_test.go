@@ -105,14 +105,14 @@ func TestCacheFallback(t *testing.T) {
 	}
 }
 
-func TestUpgradeCacheProblemColumn(t *testing.T) {
+func TestOldSchemaCacheIsRebuilt(t *testing.T) {
 	t.Setenv("XDG_CACHE_HOME", t.TempDir())
 	root := t.TempDir()
 	idx, err := Open(root)
 	if err != nil {
 		t.Fatal(err)
 	}
-	if _, err := idx.db.Exec("ALTER TABLE notes DROP COLUMN problem"); err != nil {
+	if _, err := idx.db.Exec("ALTER TABLE notes DROP COLUMN problem; PRAGMA user_version=0"); err != nil {
 		t.Fatal(err)
 	}
 	if err := idx.Close(); err != nil {
