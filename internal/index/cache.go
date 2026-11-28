@@ -50,10 +50,17 @@ func OpenForReindex(root string) (*Index, error) {
 	if !errors.As(err, &unreadable) {
 		return idx, err
 	}
-	for _, suffix := range []string{"", "-wal", "-shm"} {
-		if err := os.Remove(unreadable.path + suffix); err != nil && !errors.Is(err, os.ErrNotExist) {
-			return nil, Error(err)
-		}
+	if err := removeCache(unreadable.path); err != nil {
+		return nil, err
 	}
 	return Open(root)
+}
+
+func removeCache(path string) error {
+	for _, suffix := range []string{"", "-wal", "-shm"} {
+		if err := os.Remove(path + suffix); err != nil && !errors.Is(err, os.ErrNotExist) {
+			return Error(err)
+		}
+	}
+	return nil
 }

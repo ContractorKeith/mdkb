@@ -33,21 +33,56 @@ func Open(root string) (*Index, error) {
 	if err := os.MkdirAll(filepath.Dir(path), 0755); err != nil {
 		return nil, Error(err)
 	}
+	db, err := openCurrent(path)
+	if err != nil {
+		return nil, err
+	}
+	return &Index{db: db, Path: path}, nil
+}
+
+const schemaVersion = 1
+
+func openCurrent(path string) (*sql.DB, error) {
+	db, err := openSQLite(path)
+	if err != nil {
+		return nil, err
+	}
+	var version, objects int
+	err = db.QueryRow("PRAGMA user_version").Scan(&version)
+	if err == nil {
+		err = db.QueryRow("SELECT count(*) FROM sqlite_master").Scan(&objects)
+	}
+	if err != nil {
+		db.Close()
+		return nil, &unreadableError{path, err}
+	}
+	if version != schemaVersion && objects > 0 {
+		db.Close()
+		if err := removeCache(path); err != nil {
+			return nil, err
+		}
+		if db, err = openSQLite(path); err != nil {
+			return nil, err
+		}
+	}
+	if _, err := db.Exec(schema + fmt.Sprintf("PRAGMA user_version=%d;", schemaVersion)); err != nil {
+		db.Close()
+		return nil, &unreadableError{path, err}
+	}
+	return db, nil
+}
+
+func openSQLite(path string) (*sql.DB, error) {
 	db, err := sql.Open("sqlite", path)
 	if err != nil {
 		return nil, &unreadableError{path, err}
 	}
 	db.SetMaxOpenConns(1)
-	idx := &Index{db: db, Path: path}
-	if _, err := db.Exec("PRAGMA busy_timeout=5000;" + schema); err != nil {
+	if _, err := db.Exec("PRAGMA busy_timeout=5000"); err != nil {
 		db.Close()
 		return nil, &unreadableError{path, err}
 	}
-	if err := idx.ensureProblemColumn(); err != nil {
-		db.Close()
-		return nil, &unreadableError{path, err}
-	}
-	return idx, nil
+	return db, nil
 }
 func (i *Index) Close() error { return i.db.Close() }
 func (i *Index) Count(ctx context.Context) (int, error) {
@@ -73,12 +108,3 @@ CREATE TRIGGER IF NOT EXISTS notes_ai AFTER INSERT ON notes BEGIN INSERT INTO no
 CREATE TRIGGER IF NOT EXISTS notes_ad AFTER DELETE ON notes BEGIN INSERT INTO notes_fts(notes_fts,rowid,title,body) VALUES('delete',old.rowid,old.title,old.body); END;
 CREATE TRIGGER IF NOT EXISTS notes_au AFTER UPDATE ON notes BEGIN INSERT INTO notes_fts(notes_fts,rowid,title,body) VALUES('delete',old.rowid,old.title,old.body); INSERT INTO notes_fts(rowid,title,body) VALUES(new.rowid,new.title,new.body); END;
 `
-
-func (i *Index) ensureProblemColumn() error {
-	var name string
-	err := i.db.QueryRow("SELECT name FROM pragma_table_info('notes') WHERE name='problem'").Scan(&name)
-	if errors.Is(err, sql.ErrNoRows) {
-		_, err = i.db.Exec("ALTER TABLE notes ADD COLUMN problem TEXT NOT NULL DEFAULT ''")
-	}
-	return err
-}

@@ -13,4 +13,4 @@ Files are the source of truth. The SQLite index exists for speed and can be dele
 - When links resolve, every target is rechecked, because adding a note can make an old basename or alias match ambiguous.
 - Embeddings for a note are stored only if its indexed stamp still matches, and a failure partway rolls back the delete and every insert.
 - Link totals are counted independently of report caps.
-- Pre-v0.1.0 caches get a `problem` column added on open; #25 replaces this with a schema version and a rebuild.
+- The cache records `schemaVersion` in `PRAGMA user_version`. A cache with any other version is deleted with its sidecars and rebuilt on open, never patched column by column (#25). Changing the schema means bumping `schemaVersion`.

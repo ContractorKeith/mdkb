@@ -1,10 +1,13 @@
 package kb_test
 
 import (
-	"bytes"
 	"github.com/ContractorKeith/mdkb/internal/kb"
+	"go/ast"
+	"go/parser"
+	"go/token"
 	"os"
 	"path/filepath"
+	"strings"
 	"testing"
 )
 
@@ -25,13 +28,32 @@ func TestWalkConfinedReads(t *testing.T) {
 	if err != nil || info.NoteCount != 1 {
 		t.Fatalf("info: %+v %v", info, err)
 	}
-	for _, file := range []string{"walk.go", "kb.go"} {
-		raw, err := os.ReadFile(file)
+}
+
+func TestPackageReadsOnlyThroughPinnedRoot(t *testing.T) {
+	files, err := filepath.Glob("*.go")
+	if err != nil {
+		t.Fatal(err)
+	}
+	banned := map[string]bool{"ReadFile": true, "Open": true, "OpenFile": true}
+	fset := token.NewFileSet()
+	for _, file := range files {
+		if strings.HasSuffix(file, "_test.go") {
+			continue
+		}
+		f, err := parser.ParseFile(fset, file, nil, 0)
 		if err != nil {
 			t.Fatal(err)
 		}
-		if bytes.Contains(raw, []byte("os.ReadFile(")) {
-			t.Errorf("%s uses unconfined os.ReadFile after directory listing", file)
-		}
+		ast.Inspect(f, func(n ast.Node) bool {
+			sel, ok := n.(*ast.SelectorExpr)
+			if !ok {
+				return true
+			}
+			if pkg, isIdent := sel.X.(*ast.Ident); isIdent && pkg.Name == "os" && banned[sel.Sel.Name] {
+				t.Errorf("%s: os.%s bypasses the pinned root", fset.Position(sel.Pos()), sel.Sel.Name)
+			}
+			return true
+		})
 	}
 }
