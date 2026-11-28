@@ -8,7 +8,6 @@ import (
 	"syscall"
 )
 
-// Read resolves one ID without traversing unrelated notes. Child symlinks are refused.
 func Read(root, id string) (Note, string, error) {
 	id = CanonicalID(id)
 	refused := func() (Note, string, error) { return Note{}, "", NoteNotFound(id) }

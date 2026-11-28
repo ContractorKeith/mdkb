@@ -9,10 +9,8 @@ import (
 	"golang.org/x/text/unicode/norm"
 )
 
-// CanonicalID is the spelling used for comparisons and public note IDs.
 func CanonicalID(id string) string { return norm.NFC.String(id) }
 
-// resolveNotePath retains the on-disk spelling on normalization-sensitive filesystems.
 func resolveNotePath(root *os.Root, rel string) (string, error) {
 	parts := strings.Split(rel, "/")
 	for i, part := range parts {

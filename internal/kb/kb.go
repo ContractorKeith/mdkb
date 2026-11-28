@@ -1,4 +1,3 @@
-// Package kb owns all access to knowledge-base files.
 package kb
 
 import (
@@ -10,7 +9,6 @@ import (
 
 var ErrWriteRefused = errors.New("write refused")
 
-// Details is the stable info response, including for an uninitialized directory.
 type Details struct {
 	Problem    map[string]string `json:"problem,omitempty" jsonschema:"Inspector problems by component"`
 	Embeddings struct {
@@ -29,10 +27,8 @@ type Details struct {
 	Initialized  bool   `json:"initialized" jsonschema:"initialized"`
 }
 
-// Init creates a KB, leaving an existing KB untouched.
 func Init(path string) error { return initialize(path, false) }
 
-// PreviewInit performs the same safety checks as Init without writing.
 func PreviewInit(path string) error { return initialize(path, true) }
 
 func initialize(path string, dryRun bool) error {
@@ -92,8 +88,6 @@ func hasMarker(root string) (bool, error) {
 	return marker.Mode().IsRegular(), nil
 }
 
-// Info counts Markdown files recursively, skipping dot-directories and child symlinks.
-// A missing root is an error; an existing uninitialized root is inspectable.
 func Info(root string) (Details, error) {
 	absolute, err := filepath.Abs(root)
 	if err != nil {

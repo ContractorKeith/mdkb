@@ -23,13 +23,11 @@ func initGit(root string) error {
 	return nil
 }
 
-// CommitWrite stages and commits only the supplied root-relative paths.
 func CommitWrite(root string, paths []string, message string, commitOnWrite bool) error {
 	if !commitOnWrite || !inGit(root) || len(paths) == 0 {
 		return nil
 	}
 
-	// A moved source that was never tracked has no deletion to stage.
 	filtered := []string{}
 	for _, path := range paths {
 		if _, err := os.Lstat(filepath.Join(root, path)); os.IsNotExist(err) {
@@ -63,7 +61,6 @@ func CommitWrite(root string, paths []string, message string, commitOnWrite bool
 	return nil
 }
 
-// CommitWriteStatus reports whether CommitWrite actually advanced HEAD.
 func CommitWriteStatus(root string, paths []string, message string, commitOnWrite bool) (bool, error) {
 	revision := func() string {
 		out, _ := exec.Command("git", "-C", root, "rev-parse", "--verify", "HEAD").Output()

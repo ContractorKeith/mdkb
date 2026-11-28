@@ -7,7 +7,6 @@ import (
 	"strings"
 )
 
-// Walk skips dot-directories, invalid IDs and child symlinks, matching Info.
 func Walk(root string) ([]Note, error) {
 	notes, _, err := walkNotes(root)
 	return notes, err

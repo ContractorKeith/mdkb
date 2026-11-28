@@ -6,14 +6,12 @@ import (
 	"unicode"
 )
 
-// Resolver indexes exact IDs, basenames and aliases for one graph snapshot.
 type Resolver struct {
 	ids       map[string]bool
 	basenames map[string]string
 	aliases   map[string]string
 }
 
-// NewResolver records ambiguous matches as empty IDs.
 func NewResolver(notes []Note) *Resolver {
 	r := &Resolver{map[string]bool{}, map[string]string{}, map[string]string{}}
 	add := func(m map[string]string, key, id string) {
@@ -34,7 +32,6 @@ func NewResolver(notes []Note) *Resolver {
 	return r
 }
 
-// foldAlias preserves strings.EqualFold semantics, including Unicode fold cycles.
 func foldAlias(s string) string {
 	return strings.Map(func(r rune) rune {
 		smallest := r
@@ -47,7 +44,6 @@ func foldAlias(s string) string {
 	}, CanonicalID(s))
 }
 
-// ResolveLink tries exact ID, unique basename, then unique case-insensitive alias.
 func (r *Resolver) ResolveLink(target string) (id, reason string) {
 	target = CanonicalID(strings.TrimSpace(target))
 	if r.ids[target] {
@@ -75,13 +71,11 @@ func (r *Resolver) ResolveLink(target string) (id, reason string) {
 	return "", "missing"
 }
 
-// Resolve tries exact ID, unique basename, then unique case-insensitive alias.
 func Resolve(target string, notes []Note) (string, bool) {
 	id, reason := ResolveLink(target, notes)
 	return id, reason == ""
 }
 
-// ResolveLink also explains unresolved references for the broken-link report.
 func ResolveLink(target string, notes []Note) (id, reason string) {
 	return NewResolver(notes).ResolveLink(target)
 }

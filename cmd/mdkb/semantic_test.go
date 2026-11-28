@@ -67,7 +67,6 @@ func TestSemanticCLI(t *testing.T) {
 	}
 }
 
-// A stopped fake server exercises the no-partial-output CLI failure path.
 func TestEmbedAbsent(t *testing.T) {
 	fixture(t)
 	server := embedtest.Server(t)

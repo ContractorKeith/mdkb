@@ -6,7 +6,6 @@ import (
 	"strings"
 )
 
-// PreviewWrite validates a proposed write without creating directories or files.
 func PreviewWrite(root, id, mode string) error {
 	id = CanonicalID(id)
 	if ValidateID(id, true) != nil {

@@ -10,7 +10,6 @@ import (
 
 func TestMalformedNotesRemainUsable(t *testing.T) {
 	root := fixture(t)
-	// Include invalid YAML as well as the fixture's unterminated block.
 	raw := "---\ntitle: Broken metadata\ntags: [unfinished\n---\n# Invalid YAML fallback\nrecoverabletoken\n"
 	path := filepath.Join(root, "invalid.md")
 	if err := os.WriteFile(path, []byte(raw), 0644); err != nil {
@@ -54,7 +53,6 @@ func TestMalformedNotesRemainUsable(t *testing.T) {
 	}
 	mustRun(t, "cat", "welcome")
 	mustRun(t, "tags")
-	// A repaired file clears the stored problem and updates the inspector count.
 	if err := os.WriteFile(path, []byte("# Repaired\n"), 0644); err != nil {
 		t.Fatal(err)
 	}

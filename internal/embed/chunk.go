@@ -2,8 +2,6 @@ package embed
 
 import "strings"
 
-// Chunks prefers paragraph ends near 200 words and carries forty words forward.
-// Oversized paragraphs split at the word limit. Even an empty note embeds its title.
 func Chunks(title, body string) []string {
 	words := []string{}
 	ends := map[int]bool{}

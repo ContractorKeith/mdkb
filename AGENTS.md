@@ -30,6 +30,9 @@ test -z "$(gofmt -l .)" && go vet ./... && staticcheck ./...
 - Every read command has `--json`; every write has `--dry-run`. Keep `docs/json.md` in step.
 - Pure Go only (`modernc.org/sqlite`, no CGO) so cross-compiles stay one command.
 - One milestone = one issue = one branch = one PR = one T3 thread in its own worktree.
+- No code comments. Record non-obvious decisions in `docs/adr/`; `scripts/commentlint` enforces it
+  against a ratchet baseline (`scripts/comment-baseline.txt`) that may only shrink. Use the
+  `delete-comment` skill to clear what remains.
 - Commits: `<type>: <description>`, author @ContractorKeith only.
 
 ## Out of Scope

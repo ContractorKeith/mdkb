@@ -8,7 +8,6 @@ import (
 	"path/filepath"
 )
 
-// CachePath hashes the physical root so filesystem aliases share one cache.
 func CachePath(root string) (string, error) {
 	root, err := filepath.Abs(root)
 	if err != nil {
@@ -40,13 +39,11 @@ func (e *unreadableError) Error() string {
 }
 func (e *unreadableError) Unwrap() error { return ErrIndex }
 
-// IsUnreadable distinguishes open/schema failures from ordinary query errors.
 func IsUnreadable(err error) bool {
 	var unreadable *unreadableError
 	return errors.As(err, &unreadable)
 }
 
-// OpenForReindex discards an unreadable cache and all SQLite sidecars before retrying.
 func OpenForReindex(root string) (*Index, error) {
 	idx, err := Open(root)
 	var unreadable *unreadableError

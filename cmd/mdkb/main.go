@@ -108,7 +108,6 @@ func newRoot() *cobra.Command {
 	return cmd
 }
 
-// Map domain failures to the CLI contract; unclassified errors are usage/runtime errors.
 func exitCode(err error) int {
 	var unavailable *embed.ErrUnavailable
 	switch {

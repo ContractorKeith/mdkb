@@ -34,7 +34,6 @@ func TestEmbeddingStorageLifecycle(t *testing.T) {
 	if err != nil || len(stored) != 2 || !reflect.DeepEqual(stored[0].Values, vectors[0]) {
 		t.Fatal(stored, err)
 	}
-	// Failure after the first insert must roll back the delete and all inserts.
 	if err = idx.StoreEmbeddings(t.Context(), notes[0], "m", [][]float32{{9, 9, 9}, {1}}); err == nil {
 		t.Fatal("accepted inconsistent dimensions")
 	}

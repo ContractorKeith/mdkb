@@ -64,7 +64,6 @@ func (i *Index) Tags(ctx context.Context) ([]Tag, error) {
 	return result, Error(rows.Err())
 }
 
-// Match is the storage result; search owns the public Hit contract.
 type Match struct {
 	ID, Title string
 	Score     float64

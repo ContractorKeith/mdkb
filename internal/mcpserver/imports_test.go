@@ -7,7 +7,6 @@ import (
 	"testing"
 )
 
-// SQL is expected transitively through internal/index, never as a direct import.
 func TestImportBoundary(t *testing.T) {
 	raw, err := exec.Command("go", "list", "-deps", "-json", ".").Output()
 	if err != nil {

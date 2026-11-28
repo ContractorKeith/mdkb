@@ -83,7 +83,6 @@ func TestWrites(t *testing.T) {
 	if len(hits) != 1 {
 		t.Fatal(hits)
 	}
-	// The write's single-note reindex also updates links and aliases.
 	write("linker", "[[Alias]]", "create")
 	links := decoded(t, success(t, cs, "get_links", map[string]any{"id": "linker"}))
 	if !strings.Contains(fmt.Sprint(links), "target_id:meta") {

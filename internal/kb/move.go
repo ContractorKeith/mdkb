@@ -27,7 +27,6 @@ type MovePlan struct {
 }
 type MoveChange struct{ ID, Path, Before, After string }
 
-// PlanMove validates every affected path before any mutation.
 func PlanMove(root, old, new string) (MovePlan, error) {
 	old, new = CanonicalID(old), CanonicalID(new)
 	plan := MovePlan{Result: MoveResult{Old: old, New: new, Rewritten: []Rewritten{}}}
@@ -88,7 +87,6 @@ func PlanMove(root, old, new string) (MovePlan, error) {
 	return plan, nil
 }
 
-// ApplyMove preserves the original bytes, then routes changed sources through Write.
 func ApplyMove(root string, plan MovePlan) error {
 	writeMu.Lock()
 	err := renameNote(root, plan.Result.Old, plan.Result.New)

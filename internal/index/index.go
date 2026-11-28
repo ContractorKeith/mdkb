@@ -1,4 +1,3 @@
-// Package index owns the rebuildable SQLite cache and all SQL access.
 package index
 
 import (
@@ -75,7 +74,6 @@ CREATE TRIGGER IF NOT EXISTS notes_ad AFTER DELETE ON notes BEGIN INSERT INTO no
 CREATE TRIGGER IF NOT EXISTS notes_au AFTER UPDATE ON notes BEGIN INSERT INTO notes_fts(notes_fts,rowid,title,body) VALUES('delete',old.rowid,old.title,old.body); INSERT INTO notes_fts(rowid,title,body) VALUES(new.rowid,new.title,new.body); END;
 `
 
-// Existing M1 caches predate problem reporting; their valid rows keep an empty problem.
 func (i *Index) ensureProblemColumn() error {
 	var name string
 	err := i.db.QueryRow("SELECT name FROM pragma_table_info('notes') WHERE name='problem'").Scan(&name)

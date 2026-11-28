@@ -45,7 +45,6 @@ func (i *Index) EmbedNotes(ctx context.Context, model string) ([]EmbedNote, erro
 	return result, Error(rows.Err())
 }
 
-// StoreEmbeddings publishes a complete note only if its indexed stamp still matches.
 func (i *Index) StoreEmbeddings(ctx context.Context, n EmbedNote, model string, vectors [][]float32) error {
 	if len(vectors) == 0 {
 		return Error(fmt.Errorf("empty embeddings"))

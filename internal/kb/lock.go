@@ -5,8 +5,6 @@ import (
 	"syscall"
 )
 
-// LockWrites serializes file mutations and cache transactions across processes.
-// The returned release function must run after reindexing and any git commit.
 func LockWrites(root string) (func(), error) {
 	dir, err := os.OpenRoot(root)
 	if err != nil {
