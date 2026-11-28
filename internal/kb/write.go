@@ -115,7 +115,7 @@ func write(root, id, content, mode string) (WriteResult, error) {
 			return WriteResult{ID: id, Path: rel, Bytes: len(content), Mode: mode}, nil
 		}
 	}
-	temp := fmt.Sprintf(".mdkb-%x.tmp", randomBytes())
+	temp := ".mdkb-" + rand.Text() + ".tmp"
 	f, err := dir.OpenFile(temp, os.O_WRONLY|os.O_CREATE|os.O_EXCL, 0644)
 	if err != nil {
 		return WriteResult{}, err
@@ -141,10 +141,4 @@ func write(root, id, content, mode string) (WriteResult, error) {
 		return WriteResult{}, err
 	}
 	return WriteResult{ID: id, Path: rel, Bytes: len(content), Mode: mode, Changed: true}, nil
-}
-
-func randomBytes() []byte {
-	b := make([]byte, 16)
-	_, _ = rand.Read(b)
-	return b
 }
