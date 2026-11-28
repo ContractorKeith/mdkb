@@ -25,7 +25,6 @@ func TestWalkConfinedReads(t *testing.T) {
 	if err != nil || info.NoteCount != 1 {
 		t.Fatalf("info: %+v %v", info, err)
 	}
-	// Guard the directory-listing/open race: file reads must use the pinned root.
 	for _, file := range []string{"walk.go", "kb.go"} {
 		raw, err := os.ReadFile(file)
 		if err != nil {

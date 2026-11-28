@@ -10,8 +10,6 @@ import (
 	"github.com/BurntSushi/toml"
 )
 
-// ResolveRoot selects flag > MDKB_ROOT > user config > ~/kb.
-// Lower-priority configuration is not read when a root is already selected.
 func ResolveRoot(flag string) (string, error) {
 	root := flag
 	if root == "" {
@@ -37,7 +35,6 @@ func ResolveRoot(flag string) (string, error) {
 	return AbsolutePath(root)
 }
 
-// AbsolutePath expands a leading ~/ and resolves relative paths.
 func AbsolutePath(path string) (string, error) {
 	if path == "~" || strings.HasPrefix(path, "~/") {
 		home, err := os.UserHomeDir()

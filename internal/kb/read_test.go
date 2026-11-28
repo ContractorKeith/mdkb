@@ -14,7 +14,6 @@ func TestReadDirect(t *testing.T) {
 	root := t.TempDir()
 	raw := "---\ntitle: Direct\n---\n# Heading\n"
 	write(t, filepath.Join(root, "nested", "note.md"), raw)
-	// This unrelated unreadable file must not prevent reading the requested note.
 	write(t, filepath.Join(root, "unreadable.md"), "ignored")
 	if err := os.Chmod(filepath.Join(root, "unreadable.md"), 0); err != nil {
 		t.Fatal(err)

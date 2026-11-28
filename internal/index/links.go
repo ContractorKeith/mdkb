@@ -110,7 +110,6 @@ func resolutionNotesTx(ctx context.Context, q interface {
 	return notes, Error(rows.Err())
 }
 
-// LinkCounts returns the graph totals, independently of report caps.
 func (i *Index) LinkCounts(ctx context.Context) (links, broken, orphans int, err error) {
 	err = i.db.QueryRowContext(ctx, `SELECT (SELECT count(*) FROM links),(SELECT count(*) FROM links WHERE target_id IS NULL),(SELECT count(*) FROM notes WHERE NOT EXISTS(SELECT 1 FROM links WHERE target_id=notes.id))`).Scan(&links, &broken, &orphans)
 	return links, broken, orphans, Error(err)

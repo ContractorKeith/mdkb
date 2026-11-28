@@ -24,7 +24,6 @@ func replaceLinks(ctx context.Context, tx *sql.Tx, n kb.Note) error {
 	return err
 }
 
-// Reconsider all targets: additions can make old basename/alias matches ambiguous.
 func resolveLinks(ctx context.Context, tx *sql.Tx, notes []kb.Note) error {
 	rows, err := tx.QueryContext(ctx, "SELECT DISTINCT target_raw FROM links")
 	if err != nil {

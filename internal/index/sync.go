@@ -8,7 +8,6 @@ import (
 	"github.com/ContractorKeith/mdkb/internal/kb"
 )
 
-// Sync atomically applies changed files and removes vanished notes.
 func (i *Index) Sync(ctx context.Context, root string, full bool) error {
 	notes, err := kb.Walk(root)
 	if err != nil {
@@ -83,7 +82,6 @@ func (i *Index) Sync(ctx context.Context, root string, full bool) error {
 	return Error(tx.Commit())
 }
 
-// SyncNote reindexes one written note and reconsiders graph resolution.
 func (i *Index) SyncNote(ctx context.Context, root, id string) error {
 	n, _, err := kb.Read(root, id)
 	if err != nil {

@@ -8,7 +8,6 @@ import (
 	"gopkg.in/yaml.v3"
 )
 
-// Note is a Markdown file; Path and ID are relative to the KB root.
 type Note struct {
 	ID      string   `json:"id"`
 	Path    string   `json:"path"`
@@ -42,7 +41,6 @@ func (s *stringList) UnmarshalYAML(n *yaml.Node) error {
 	return nil
 }
 
-// Parse removes optional frontmatter, retaining the Markdown body verbatim.
 func Parse(path string, raw []byte) (Note, error) {
 	n := Note{ID: CanonicalID(strings.TrimSuffix(filepath.ToSlash(path), ".md")), Path: filepath.ToSlash(path), Tags: []string{}, Aliases: []string{}, Body: string(raw)}
 	lines := strings.SplitAfter(string(raw), "\n")
@@ -93,7 +91,6 @@ func Parse(path string, raw []byte) (Note, error) {
 	return n, nil
 }
 
-// parseMetadata applies metadata only after the complete block decodes.
 func parseMetadata(n *Note, block string) error {
 	var meta struct {
 		Title   string

@@ -21,7 +21,6 @@ type WriteResult struct {
 	Mode        string `json:"mode" jsonschema:"Applied write mode"`
 }
 
-// Write atomically publishes a note; cache updates belong to the application layer.
 func Write(root, id, content, mode string) (WriteResult, error) {
 	id = CanonicalID(id)
 	writeMu.Lock()
@@ -57,7 +56,6 @@ func write(root, id, content, mode string) (WriteResult, error) {
 		return WriteResult{}, err
 	}
 	parts := strings.Split(strings.TrimSuffix(rel, ".md"), "/")
-	// Pin each directory handle so replacement by a symlink cannot redirect a write.
 	for _, part := range parts[:len(parts)-1] {
 		stat, err := dir.Lstat(part)
 		if errors.Is(err, os.ErrNotExist) {
@@ -135,7 +133,6 @@ func write(root, id, content, mode string) (WriteResult, error) {
 		return WriteResult{}, closeErr
 	}
 	if mode == "create" {
-		// Link publishes without replacing a note concurrently created by another process.
 		err = dir.Link(temp, name)
 	} else {
 		err = dir.Rename(temp, name)
@@ -148,7 +145,6 @@ func write(root, id, content, mode string) (WriteResult, error) {
 
 func randomBytes() []byte {
 	b := make([]byte, 16)
-	// rand.Read is guaranteed to succeed.
 	_, _ = rand.Read(b)
 	return b
 }

@@ -1,4 +1,3 @@
-// Package embedtest provides a deterministic local Ollama double.
 package embedtest
 
 import (
@@ -9,7 +8,6 @@ import (
 	"testing"
 )
 
-// Server gives controlled paraphrases identical dimensions, without external I/O.
 func Server(t testing.TB) *httptest.Server {
 	t.Helper()
 	s := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {

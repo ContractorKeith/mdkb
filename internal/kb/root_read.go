@@ -12,7 +12,6 @@ import (
 
 var errUnsafeNote = errors.New("unsafe note path")
 
-// readNoteFile refuses child symlinks and pins the opened file for data and metadata.
 func readNoteFile(root *os.Root, rel string) ([]byte, fs.FileInfo, error) {
 	parts := strings.Split(rel, "/")
 	for i := range parts {
@@ -24,7 +23,6 @@ func readNoteFile(root *os.Root, rel string) ([]byte, fs.FileInfo, error) {
 			return nil, nil, fmt.Errorf("%w: child symlink or non-directory refused: %s", errUnsafeNote, rel)
 		}
 	}
-	// O_NOFOLLOW closes the final-component swap window; Root confines every parent.
 	f, err := root.OpenFile(rel, os.O_RDONLY|syscall.O_NOFOLLOW|syscall.O_NONBLOCK, 0)
 	if err != nil {
 		return nil, nil, err

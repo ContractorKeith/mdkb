@@ -1,4 +1,3 @@
-// Package embed chunks notes and obtains local embedding vectors.
 package embed
 
 import (
@@ -36,7 +35,6 @@ type Ollama struct {
 
 func (o Ollama) Model() string { return o.ModelName }
 
-// Embed sends at most sixteen inputs per request; failures never return partial vectors.
 func (o Ollama) Embed(ctx context.Context, texts []string) ([][]float32, error) {
 	client := o.Client
 	if client == nil {

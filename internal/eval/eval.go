@@ -1,4 +1,3 @@
-// Package eval measures fixture retrieval against explicit relevance judgments.
 package eval
 
 import (

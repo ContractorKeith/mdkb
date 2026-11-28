@@ -56,7 +56,6 @@ func TestTimeoutAndMalformedResponse(t *testing.T) {
 	}
 }
 
-// A timeout while receiving the body is as unavailable as one before headers.
 func TestResponseBodyTimeout(t *testing.T) {
 	s := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		w.WriteHeader(http.StatusOK)

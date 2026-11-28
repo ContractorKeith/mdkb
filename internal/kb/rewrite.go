@@ -5,7 +5,6 @@ import (
 	"strings"
 )
 
-// RewriteLinks preserves resolved destinations across a move, retaining link suffixes.
 func RewriteLinks(body, old, new string, before, after []Note) (string, int) {
 	return rewriteLinks(body, CanonicalID(old), CanonicalID(new), NewResolver(before), NewResolver(after))
 }
@@ -40,7 +39,6 @@ func rewriteLinks(body, old, new string, before, after *Resolver) (string, int) 
 	return body, count
 }
 
-// UnifiedDiff emits a valid whole-file unified hunk without external tools.
 func UnifiedDiff(oldPath, newPath, before, after string) string {
 	lines := func(s string) []string {
 		if s == "" {

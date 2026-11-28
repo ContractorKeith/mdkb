@@ -5,7 +5,6 @@ import (
 	"strings"
 )
 
-// noteDir pins each parent directory and refuses child symlinks.
 func noteDir(root, id string, create bool) (*os.Root, string, error) {
 	dir, err := os.OpenRoot(root)
 	if err != nil {
@@ -54,7 +53,6 @@ func renameNote(root, old, new string) error {
 		return err
 	}
 	defer dest.Close()
-	// Reserve the destination exclusively before rename, refusing concurrent creates.
 	f, err := dest.OpenFile(newName, os.O_CREATE|os.O_EXCL|os.O_WRONLY, 0644)
 	if err != nil {
 		return err

@@ -1,4 +1,3 @@
-// Package app shares synchronized operations between the CLI and MCP front ends.
 package app
 
 import (
@@ -13,7 +12,6 @@ import (
 
 var ErrUninitialized = errors.New("KB not initialized")
 
-// Synced resolves the root and opens an incrementally synchronized cache.
 func Synced(ctx context.Context, root string, full bool) (*index.Index, string, error) {
 	path, err := config.ResolveRoot(root)
 	if err != nil {
@@ -23,7 +21,6 @@ func Synced(ctx context.Context, root string, full bool) (*index.Index, string, 
 	if err != nil || !info.Initialized {
 		return nil, "", fmt.Errorf("%w: %s", ErrUninitialized, path)
 	}
-	// Initial sync also writes SQLite; serialize it with note publication.
 	release, err := kb.LockWrites(path)
 	if err != nil {
 		return nil, "", err
@@ -45,7 +42,6 @@ func Synced(ctx context.Context, root string, full bool) (*index.Index, string, 
 	return idx, path, nil
 }
 
-// Info fills the same inspector response for both front ends.
 func Info(ctx context.Context, root string) (kb.Details, error) {
 	path, err := config.ResolveRoot(root)
 	if err != nil {

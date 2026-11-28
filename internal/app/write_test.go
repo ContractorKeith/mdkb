@@ -69,7 +69,6 @@ func TestWriteCommits(t *testing.T) {
 	if status := git(t, root, "status", "--short"); !strings.Contains(status, "?? uncommitted.md") {
 		t.Fatal(status)
 	}
-	// A hook failure reports commit:false and preserves the published note.
 	t.Setenv("MDKB_COMMIT_ON_WRITE", "1")
 	if err := os.WriteFile(filepath.Join(root, ".git/hooks/pre-commit"), []byte("#!/bin/sh\nexit 1\n"), 0755); err != nil {
 		t.Fatal(err)

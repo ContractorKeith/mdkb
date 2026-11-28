@@ -92,7 +92,6 @@ func (s Search) Hybrid(ctx context.Context, q string, limit int) ([]Hit, error) 
 	return Fuse(keyword, semantic, limit), nil
 }
 
-// Fuse uses one-based ranks and sorts before rounding to preserve close scores.
 func Fuse(keyword, semantic []Hit, limit int) []Hit {
 	merged := map[string]Hit{}
 	for j, list := range [][]Hit{keyword, semantic} {

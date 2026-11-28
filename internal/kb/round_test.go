@@ -5,7 +5,6 @@ import (
 	"testing"
 )
 
-// isolateRoundTest keeps regression fixtures independent of local configuration.
 func isolateRoundTest(t *testing.T) {
 	t.Helper()
 	home := t.TempDir()

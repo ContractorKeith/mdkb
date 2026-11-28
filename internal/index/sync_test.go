@@ -44,7 +44,6 @@ func TestIncrementalSync(t *testing.T) {
 		}
 	}
 	sync(false)
-	// Unchanged stamps must not rewrite the stored row.
 	if _, err := idx.db.Exec(`UPDATE notes SET title='Sentinel'`); err != nil {
 		t.Fatal(err)
 	}

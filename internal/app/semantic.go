@@ -28,7 +28,6 @@ type SearchResult struct {
 	Hits []search.Hit `json:"hits"`
 }
 
-// searchMode resolves automatic selection while preserving explicit mode failures.
 func searchMode(ctx context.Context, idx *index.Index, q, mode string, limit int) (SearchResult, error) {
 	result := SearchResult{Mode: "keyword", Hits: []search.Hit{}}
 	if limit < 1 {
@@ -63,7 +62,6 @@ func searchMode(ctx context.Context, idx *index.Index, q, mode string, limit int
 	return result, err
 }
 
-// SearchDefault permits fallback only for an automatically selected hybrid mode.
 func SearchDefault(ctx context.Context, idx *index.Index, q, mode string, limit int, diagnostics io.Writer) (SearchResult, error) {
 	result, err := searchMode(ctx, idx, q, mode, limit)
 	var unavailable *embed.ErrUnavailable

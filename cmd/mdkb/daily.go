@@ -31,7 +31,6 @@ func addDaily(parent *cobra.Command, root *string, output outputFunc) {
 			return err
 		}
 		id := cfg.DailyDir + "/" + date
-		// Validate the configured directory before treating a missing file as create.
 		if err := kb.ValidateID(id, true); err != nil {
 			return err
 		}

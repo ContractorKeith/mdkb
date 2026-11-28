@@ -8,7 +8,6 @@ import (
 	"github.com/ContractorKeith/mdkb/internal/kb"
 )
 
-// Write publishes, reindexes and commits a logical write for both front ends.
 func Write(ctx context.Context, idx *index.Index, root, id, content, mode, verb string) (kb.WriteResult, error) {
 	release, err := kb.LockWrites(root)
 	if err != nil {

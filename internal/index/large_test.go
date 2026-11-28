@@ -27,7 +27,6 @@ func TestLargeUnchangedList(t *testing.T) {
 	if err := idx.Sync(ctx, root, false); err != nil {
 		t.Fatal(err)
 	}
-	// A trigger proves unchanged sync never attempts graph updates, even no-op updates.
 	if _, err := idx.db.Exec(`CREATE TRIGGER forbid_resolution BEFORE UPDATE ON links BEGIN SELECT RAISE(ABORT,'unchanged graph updated'); END`); err != nil {
 		t.Fatal(err)
 	}

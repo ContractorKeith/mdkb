@@ -1,4 +1,3 @@
-// Package search provides ranked search results over the index.
 package search
 
 import (
@@ -21,7 +20,6 @@ type Search struct {
 	Embedder embed.Embedder
 }
 
-// Keyword returns BM25 results, with lower scores ranking first.
 func (s Search) Keyword(ctx context.Context, q string, limit int) ([]Hit, error) {
 	matches, err := s.Index.Keyword(ctx, q, limit)
 	if err != nil {

@@ -7,7 +7,6 @@ import (
 	"unicode"
 )
 
-// ValidateID shares path rules for reads and writes; writes refuse an accidental extension.
 func ValidateID(id string, write bool) error {
 	invalid := id == "" || filepath.IsAbs(id) || strings.ContainsAny(id, "\\\x00")
 	for _, part := range strings.Split(id, "/") {

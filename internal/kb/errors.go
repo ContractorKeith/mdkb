@@ -2,7 +2,6 @@ package kb
 
 import "os"
 
-// NoteNotFound gives file and index reads the same public error and exit identity.
 func NoteNotFound(id string) error { return noteNotFound(id) }
 
 type noteNotFound string

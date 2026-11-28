@@ -25,7 +25,6 @@ func Slug(text string) string {
 	return value
 }
 
-// CaptureContent shares timestamp, filename and frontmatter rules across front ends.
 func CaptureContent(text, title string, now time.Time) (string, string, error) {
 	source := title
 	if source == "" {

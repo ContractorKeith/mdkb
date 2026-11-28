@@ -2,7 +2,6 @@ package kb
 
 import "strings"
 
-// LinkRef retains the spelling inside brackets and a body-relative, one-based line.
 type LinkRef struct {
 	Raw, Target, Heading, Alias string
 	Start, End                  int
@@ -10,7 +9,6 @@ type LinkRef struct {
 	Line                        int
 }
 
-// ExtractLinks scans wikilinks outside fences and matched inline code spans.
 func ExtractLinks(body string) []LinkRef {
 	result := []LinkRef{}
 	fence := byte(0)
